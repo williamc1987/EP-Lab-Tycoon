@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardio-Oncology Quick Risk</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Cardio-Oncology Quick Risk</h1>
+        <p>Fast bedside lookup for cardiotoxicity risk, monitoring, prevention, and management.</p>
+      </div>
+      <div class="header-note">Clinical decision support only. Follow local protocols.</div>
+    </header>
+
+    <main class="app-grid">
+      <section class="panel search-panel">
+        <h2>Find Therapy</h2>
+        <label class="field-label" for="searchInput">Drug, regimen, or class</label>
+        <input id="searchInput" type="search" placeholder="Try doxorubicin, R-CHOP, HER2 inhibitor" />
+
+        <h3>Toxicity Filter</h3>
+        <div class="chip-grid" id="toxicityFilters"></div>
+
+        <h3>Results</h3>
+        <div id="searchResults" class="result-list"></div>
+      </section>
+
+      <section class="panel detail-panel">
+        <div class="detail-head">
+          <div>
+            <h2 id="entityName">Select a therapy</h2>
+            <p id="entityClass" class="muted"></p>
+          </div>
+          <div id="overallRiskPill" class="risk-pill risk-low">Low</div>
+        </div>
+
+        <div class="risk-grid" id="riskGrid"></div>
+
+        <div class="tabs" id="tabs"></div>
+        <div class="tab-content" id="tabContent"></div>
+      </section>
+
+      <section class="panel helper-panel">
+        <h2>Risk Assistant</h2>
+
+        <h3>Regimen Builder</h3>
+        <label class="field-label" for="regimenSelect">Preset regimen</label>
+        <select id="regimenSelect"></select>
+        <button id="loadRegimenBtn" type="button">Load Regimen Summary</button>
+
+        <h3>Patient Factors</h3>
+        <form id="patientForm" class="factor-form">
+          <label><input type="checkbox" name="priorHF" /> Prior heart failure/cardiomyopathy</label>
+          <label><input type="checkbox" name="age65" /> Age over 65</label>
+          <label><input type="checkbox" name="radiation" /> Mediastinal radiation history</label>
+          <label><input type="checkbox" name="highAnthracyclineDose" /> Cumulative anthracycline dose high</label>
+          <label class="field-label" for="qtcInput">QTc (ms)</label>
+          <input id="qtcInput" name="qtc" type="number" min="300" max="700" value="460" />
+          <label class="field-label" for="glsDropInput">GLS relative drop (%)</label>
+          <input id="glsDropInput" name="glsDrop" type="number" min="0" max="60" value="8" />
+        </form>
+
+        <button id="personalizeBtn" type="button">Generate Personalized Flags</button>
+
+        <div class="alert-stack" id="alerts"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
